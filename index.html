@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workout Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0e1523;color:#edf3ff;font:16px system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:28px}h1,h2,h3,p{margin:0}h1{font-size:2.5rem;letter-spacing:-.04em}h2{font-size:1.5rem}h3{font-size:1.1rem}p{line-height:1.55;color:#b9c7dc}header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.eyebrow{color:#67e3bc;font-size:.78rem;letter-spacing:.15em;font-weight:700;margin-bottom:5px}.panel{background:#1a2638;border:1px solid #34445d;border-radius:16px;padding:20px;margin:20px 0}.toolbar,.actions,.line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.toolbar{justify-content:space-between;margin:20px 0 12px}button,input,select,textarea{font:inherit;border-radius:9px;padding:9px 12px}button{cursor:pointer;background:#30415b;color:#eef4ff;border:1px solid #475a76}button:hover{filter:brightness(1.15)}button.primary,.selected{background:#70e5bf;color:#10271f;border-color:#70e5bf;font-weight:700}input,select,textarea{background:#101b2c;color:#f2f6ff;border:1px solid #465872;min-width:0}label{display:grid;gap:5px;color:#c7d3e5;font-size:.9rem}textarea{width:100%;resize:vertical}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}.day{text-align:left;min-height:89px;padding:10px;display:grid;align-content:start;gap:5px}.day small{font-size:.72rem;line-height:1.25}.day.selected small{color:#21483b}.day b{font-size:1rem}.bar{height:9px;background:#33435c;border-radius:9px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:#70e5bf;transition:width .2s}.muted{font-size:.88rem;color:#adbed5}.layout{display:grid;grid-template-columns:1.65fr 1fr;gap:18px;align-items:start}.layout .panel{margin:0}.exercise{border-bottom:1px solid #34445d;padding:15px 0}.exercise:last-child{border:0}.check{width:21px;height:21px;accent-color:#70e5bf}.exercise .line{flex-wrap:nowrap}.exercise .name{flex:1;font-weight:650}.done .name{text-decoration:line-through;color:#a3b7cb}.fields{display:grid;grid-template-columns:2fr .65fr .85fr;gap:8px;margin-top:10px}.fields input{width:100%}.tag{font-size:.75rem;background:#294d43;color:#a0f0d7;border-radius:20px;padding:4px 9px}.review{margin-top:14px;padding:12px;background:#24334a;border-left:3px solid #70e5bf;border-radius:7px}.review p{font-size:.91rem}.review h3{margin-bottom:5px}.warn{border-left-color:#f1c572}.status{color:#70e5bf;font-size:.85rem;min-height:1.3em;margin-top:8px}details{margin-top:14px}summary{cursor:pointer;color:#90e7ca;font-weight:650}.footer{margin:20px 0;font-size:.82rem}.footer a{color:#90e7ca}.empty{padding:18px 0}.hide{display:none!important}@media(max-width:760px){main{padding:16px}.layout{grid-template-columns:1fr}.days{grid-template-columns:repeat(4,1fr)}.day{min-height:70px}.fields{grid-template-columns:1fr 1fr}.fields label:first-child{grid-column:1/-1}} 
+</style>
+</head>
+<body><main>
+<header><div><div class="eyebrow">TRAINING JOURNAL</div><h1>Workout Studio</h1><p>Plan your week, log sessions and review your routine.</p></div><div><button id="share" class="primary">Download shareable routine</button><p class="muted" id="sharestatus">Exports your plan without session logs.</p></div></header>
+<section class="panel">
+<div class="toolbar"><div><h2>Weekly schedule</h2><p class="muted" id="range"></p></div><div class="actions"><button id="prev" aria-label="Previous week">←</button><button id="today">This week</button><button id="next" aria-label="Next week">→</button></div></div>
+<label>Training plan<select id="plan"><option value="original">Your push / pull / legs routine</option></select></label>
+<div class="days" id="days" style="margin-top:16px"></div>
+<div class="toolbar"><span class="muted" id="weekly"></span></div><div class="bar"><i id="weekbar"></i></div>
+</section>
+<div class="layout">
+<section class="panel"><div class="toolbar" style="margin-top:0"><div><div class="eyebrow" id="daydate"></div><h2 id="daytitle"></h2></div><button id="edit">Edit plan</button></div>
+<p class="muted" id="sessionprogress"></p><div id="exercises"></div>
+<button id="add" class="hide" style="margin-top:12px">+ Add exercise</button>
+<label style="margin-top:18px">Session notes<textarea id="notes" rows="3" placeholder="How did the session feel?"></textarea></label>
+<div class="status" id="status" role="status"></div></section>
+<aside class="panel"><div class="eyebrow">ROUTINE REVIEW</div><h2>Suggested tweaks</h2><p class="muted" style="margin-top:6px">Review of the routine you supplied. Suggestions are optional.</p>
+<div class="review warn"><h3>Make room for recovery</h3><p>Your plan has six lifting days and many sets. Start with 2–3 nonconsecutive strength days, especially while learning. Use other days for enjoyable activity or rest.</p></div>
+<div class="review"><h3>Back on pull day</h3><p>Add a supported row or seated cable row for the middle back. Move the cable row off leg day if that is the movement you meant.</p></div>
+<div class="review"><h3>Reduce overlap</h3><p>Chest presses already involve shoulders and triceps. Pull-ups and rows involve biceps. You can use fewer isolation exercises and keep wrist work optional.</p></div>
+<div class="review warn"><h3>Clarify the leg lift</h3><p>Split squats train the legs. Start with bodyweight and use support for balance. Ask a qualified coach to check your form.</p></div>
+<div class="review"><h3>Check the details</h3><p>Sunday calf raises are 4 × 15. Consider comfortable core work such as dead bugs.</p></div>
+<div class="review"><h3>Training safely</h3><p>Warm up, use controlled technique and leave a few comfortable reps in reserve. Stop for pain or dizziness. A qualified coach can help with form.</p></div>
+
+</aside></div>
+<section class="panel"><h2>Review an edited day</h2><p class="muted" style="margin:6px 0">Checks the selected day's exercise list for common planning issues. This is a simple checklist, not a personal assessment.</p><button id="reviewday">Review selected day</button><div id="dayreview"></div></section>
+<p class="footer">Guidance informed by the <a href="https://publications.aap.org/pediatrics/article/145/6/e20201011/76942/Resistance-Training-for-Children-and-Adolescents" target="_blank" rel="noreferrer">American Academy of Pediatrics</a>. Changes and logs stay in this browser's local storage when available.</p>
+</main>
+<script type="application/json" id="shared-plan">null</script>
+<script>
+const dayNames=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const E=(name,sets,reps)=>({name,sets:String(sets),reps:String(reps)});
+const push=()=>[E('Machine chest press',4,8),E('Machine pec deck / flyes',4,8),E('Lateral raises',3,12),E('Rear-delt flyes',3,10),E('Overhead press',2,10),E('Machine triceps pushdowns',4,8),E('Bent-over rope extensions',4,10)];
+const pull=()=>[E('Pull-ups, normal and wide grip',4,5),E('EZ-bar preacher curl',4,10),E('Seated biceps curl',4,8),E('Reverse curls',4,12),E('Behind-the-back barbell curls',4,12)];
+const legs=()=>[E('Split squats',3,12),E('Leg extensions',3,10),E('Romanian deadlifts',3,12),E('Cable lower-back row (confirm)',3,10),E('Calf raises',4,15)];
+const day=(title,exercises)=>({title,exercises});
+const original=[day('Chest, shoulders & triceps',push()),day('Back, biceps & forearms',pull()),day('Legs',legs()),day('Rest',[]),day('Chest, shoulders & triceps',push().map(x=>x.name==='Rear-delt flyes'?E(x.name,3,12):x.name==='Bent-over rope extensions'?E('Overhead rope extensions',4,10):x)),day('Back, biceps & forearms',[E('Pull-ups, 2 wide + 2 normal',4,'8–12'),E('EZ-bar preacher curl',4,10),E('Seated biceps curl',4,8),E('Reverse curls',4,8),E('Behind-the-back wrist curls',4,12)]),day('Legs',legs())];
+const full=()=>[E('Bodyweight squat',2,10),E('Incline push-up',2,10),E('Supported row',2,10),E('Glute bridge',2,10),E('Dead bug',2,'6 per side')];
+const gentle=[day('Full body A',full()),day('Rest',[]),day('Full body B',[E('Supported reverse lunge',2,'8 per side'),E('Light overhead press',2,10),E('Band row',2,10),E('Glute bridge',2,10),E('Calf raises',2,12)]),day('Rest',[]),day('Full body A',full()),day('Rest',[]),day('Rest',[])];
+const clone=x=>JSON.parse(JSON.stringify(x));
+let shared=null;try{shared=JSON.parse(document.getElementById('shared-plan').textContent)}catch{}
+const storageKey=shared&&shared.id?'workout-studio-share-'+shared.id:'workout-studio-v2';
+let data={plans:{original:clone(original),gentle:clone(gentle)},logs:{}};
+if(shared&&Array.isArray(shared.plan)&&shared.plan.length===7)data.plans.original=shared.plan;
+try{const x=JSON.parse(localStorage.getItem(storageKey));if(x&&x.plans&&x.logs)data=x}catch{}
+const $=id=>document.getElementById(id);
+let plan='original',selected=(new Date().getDay()+6)%7,editing=false;
+function monday(d){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-(x.getDay()+6)%7);return x}
+let week=monday(new Date());
+function dateAt(i){const d=new Date(week);d.setDate(d.getDate()+i);return d}
+function stamp(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function logKey(i){return plan+'|'+stamp(dateAt(i))}
+function log(i){const k=logKey(i);if(!data.logs[k])data.logs[k]={done:[],notes:'',sets:{}};if(!data.logs[k].sets)data.logs[k].sets={};return data.logs[k]}
+function save(){try{localStorage.setItem(storageKey,JSON.stringify(data));$('status').textContent='Saved locally.'}catch{$('status').textContent='Local storage unavailable.'}}
+$('share').onclick=()=>{
+ const copy=document.documentElement.cloneNode(true);
+ const payload={id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2),plan:clone(data.plans[plan])};
+ copy.querySelector('#shared-plan').textContent=JSON.stringify(payload).replaceAll('<',String.fromCharCode(92)+'u003c');
+ const blob=new Blob(['<!doctype html>\\n',copy.outerHTML],{type:'text/html;charset=utf-8'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='shared-workout-routine.html';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ $('sharestatus').textContent='Downloaded. Send the HTML file to anyone you choose.';
+};
+function removeRecordedExercise(i){
+ Object.keys(data.logs).filter(k=>k.startsWith(plan+'|')).forEach(k=>{
+  const date=new Date(k.split('|')[1]+'T12:00:00');if((date.getDay()+6)%7!==selected)return;
+  const l=data.logs[k];l.done.splice(i,1);
+  if(l.sets){const next={};Object.keys(l.sets).forEach(key=>{const n=Number(key);if(n!==i)next[n>i?n-1:n]=l.sets[key]});l.sets=next}
+ });
+}
+function el(tag,txt,cls){const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(cls)n.className=cls;return n}
+function renderDays(){
+ const root=$('days');root.replaceChildren();
+ $('range').textContent=dateAt(0).toLocaleDateString(undefined,{month:'short',day:'numeric'})+' – '+dateAt(6).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
+ let total=0,done=0;
+ data.plans[plan].forEach((d,i)=>{const b=el('button',undefined,'day'+(i===selected?' selected':''));b.append(el('b',dayNames[i]),el('small',d.title));const n=d.exercises.length;const count=Math.min(n,log(i).done.filter(Boolean).length);total+=n;done+=count;b.append(el('small',n?count+'/'+n+' done':'Recovery'));b.onclick=()=>{selected=i;editing=false;$('dayreview').replaceChildren();render()};root.append(b)});
+ $('weekly').textContent=done+' of '+total+' exercises completed this week';$('weekbar').style.width=(total?100*done/total:0)+'%';
+}
+function render(){
+ renderDays();const d=data.plans[plan][selected],l=log(selected);
+ $('daydate').textContent=dayNames[selected]+' · '+dateAt(selected).toLocaleDateString(undefined,{month:'short',day:'numeric'});
+ $('daytitle').textContent=d.title;$('edit').textContent=editing?'Finish editing':'Edit plan';$('add').classList.toggle('hide',!editing);
+ $('sessionprogress').textContent=d.exercises.length?l.done.filter(Boolean).length+' of '+d.exercises.length+' exercises checked off':'Rest day. Enjoy recovery or easy activity.';
+ $('notes').value=l.notes||'';const root=$('exercises');root.replaceChildren();
+ if(editing){const title=el('label','Day focus');const input=el('input');input.value=d.title;input.onchange=()=>{d.title=input.value.trim()||'Workout';save();render()};title.append(input);root.append(title)}
+ d.exercises.forEach((x,i)=>{
+  const row=el('div',undefined,'exercise'+(l.done[i]?' done':''));const line=el('div',undefined,'line');
+  const check=el('input');check.type='checkbox';check.className='check';check.checked=!!l.done[i];check.setAttribute('aria-label','Complete '+x.name);
+  check.onchange=()=>{l.done[i]=check.checked;save();render()};line.append(check,el('span',x.name,'name'));
+  if(!editing)line.append(el('span',x.sets+' × '+x.reps,'tag'));
+  row.append(line);
+  if(!editing){
+   const details=el('details'),summary=el('summary','Log sets'),grid=el('div',undefined,'fields');details.append(summary,grid);
+   const count=Math.max(1,Math.min(10,parseInt(x.sets,10)||1));if(!l.sets[i])l.sets[i]=[];
+   for(let j=0;j<count;j++){
+    if(!l.sets[i][j])l.sets[i][j]={reps:'',load:''};
+    const entry=l.sets[i][j],wrap=el('div');wrap.append(el('p','Set '+(j+1),'muted'));
+    [['reps','Reps'],['load','Load (optional)']].forEach(([key,label])=>{const field=el('label',label),input=el('input');input.value=entry[key]||'';input.placeholder=key==='reps'?x.reps:'e.g. 5 kg';input.maxLength=30;input.oninput=()=>{entry[key]=input.value;save()};field.append(input);wrap.append(field)});grid.append(wrap);
+   }
+   details.append(el('p','Record what you actually did. Use comfortable loads and good form.','muted'));row.append(details);
+  }
+  if(editing){const fields=el('div',undefined,'fields');[['name','Exercise'],['sets','Sets'],['reps','Reps']].forEach(([key,label])=>{const wrap=el('label',label),input=el('input');input.value=x[key];input.maxLength=100;input.onchange=()=>{x[key]=input.value.trim()||x[key];save();render()};wrap.append(input);fields.append(wrap)});row.append(fields);
+   const remove=el('button','Remove');remove.style.marginTop='8px';remove.onclick=()=>{if(confirm('Remove this exercise and its logged sets for this day across all weeks?')){d.exercises.splice(i,1);removeRecordedExercise(i);save();render()}};row.append(remove)}
+  root.append(row);
+ });
+}
+$('plan').onchange=e=>{plan=e.target.value;editing=false;$('dayreview').replaceChildren();render()};
+$('prev').onclick=()=>{week=dateAt(-7);render()};$('next').onclick=()=>{week=dateAt(7);render()};$('today').onclick=()=>{week=monday(new Date());selected=(new Date().getDay()+6)%7;render()};
+$('edit').onclick=()=>{editing=!editing;render()};
+$('add').onclick=()=>{data.plans[plan][selected].exercises.push(E('New exercise',2,10));save();render()};
+$('notes').oninput=e=>{log(selected).notes=e.target.value;save()};
+$('reviewday').onclick=()=>{
+ const d=data.plans[plan][selected],root=$('dayreview');root.replaceChildren();const n=d.exercises.reduce((a,x)=>a+(Number(x.sets)||0),0);
+ const messages=[];if(!d.exercises.length)messages.push('No exercises scheduled. Rest is useful for recovery.');
+ else{if(n>12)messages.push('This day lists many sets. Consider fewer exercises and sets, especially when starting.');if(d.exercises.some(x=>/confirm|behind.the.back/i.test(x.name)))messages.push('Clarify unfamiliar movements with a qualified coach.');if(!d.exercises.some(x=>/row|pull.up|pulldown/i.test(x.name))&&/back|pull/i.test(d.title))messages.push('Consider a supported row for the middle back.');if(!messages.length)messages.push('No flags from this basic checklist. Check technique, comfort and recovery with a coach.')}
+ messages.forEach(m=>{const r=el('div',undefined,'review');r.append(el('p',m));root.append(r)});
+};
+render();
+</script>
+</body></html>
+
+
+
